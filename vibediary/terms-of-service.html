@@ -27,7 +27,8 @@
 <body>
 
   <h1>이용약관</h1>
-  <p class="updated">시행일: 2026년 8월 30일 · 최종 개정일: 2026년 8월 30일</p>
+  <p class="updated">시행일: 2026년 12월 21일 · 최종 개정일: 2026년 12월 13일<br>
+    2026년 12월 20일까지는 <a href="terms-of-service-2026-08-30.html">이전 약관(2026년 8월 30일 시행)</a>이 적용됩니다.</p>
 
   <p>
     본 약관은 바다(vibediary, 이하 "본 앱")의 이용 조건과 운영자와 이용자 사이의 권리·의무를 정합니다.
@@ -99,24 +100,21 @@
 
   <h2>제8조 (AI·음성 처리 및 제3자 처리자·국외 이전)</h2>
   <p>
-    본 앱은 음성 인식·AI 기능과 인증·동기화·저장 기능을 제공하기 위해 아래 제3자 처리자를 이용합니다.
-    음성 인식과 AI 처리를 위해서는 이용자가 남긴 음성과 기록의 일부가 본 앱의 처리 서버(프록시)를 거쳐 해당 처리자에게 전송됩니다.
+    바다 1.2는 음성 인식·AI 기능과 인증·동기화·저장 기능을 제공하기 위해 아래 처리자를 이용합니다. Google에 보내는 받아쓰기·AI 요청은 Supabase의 처리 함수를 거칩니다. 일반 녹음과 상담을 받아쓸 때는 정확한 인식을 위해 관찰 대상의 이름과 그 이름에서 만든 부르는 형태도 함께 보냅니다.
     클라이언트 앱은 외부 API 키에 직접 접근하지 않으며, 전송 구간은 HTTPS로 암호화됩니다.
   </p>
   <ul>
-    <li><strong>Groq (Whisper large-v3-turbo)</strong>: 음성 파일을 텍스트로 변환 (<a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener">Groq 개인정보 처리방침</a>)</li>
-    <li><strong>Google (Gemini)</strong>: AI 요약, 태그, 검색 응답, 정리 문서 및 사진 분석 결과 생성 (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보 처리방침</a>)</li>
-    <li><strong>Apple</strong>: iOS 기기에서의 음성 인식(음성→텍스트)과 Apple로 로그인 시 계정 인증. iOS의 음성 인식은 기기 안에서만 처리되지 않으며 <strong>음성 데이터가 Apple 서버로 전송</strong>됩니다(Android는 해당 없음) (<a href="https://www.apple.com/kr/legal/privacy/kr/" target="_blank" rel="noopener">Apple 개인정보 처리방침</a>)</li>
-    <li><strong>Supabase</strong>: 인증, 가족 공유 데이터 동기화, 사진 저장 (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase 개인정보 처리방침</a>)</li>
-    <li><strong>Deno Deploy (Deno Land Inc.)</strong>: 음성 인식·AI 요청의 중계(프록시)와 사용량 집계 (<a href="https://docs.deno.com/deploy/privacy_policy/" target="_blank" rel="noopener">Deno Deploy 개인정보 처리방침</a>)</li>
+    <li><strong>Google (Gemini)</strong>은 일반 녹음을 받아쓰고 기록의 요약·태그·검색 응답·정리 문서와 사진 분석 결과를 만듭니다. 상담 모드를 켠 채 녹음을 마치면 상담 상대방의 목소리가 포함될 수 있는 전체 녹음을 받아쓰고 화자를 구분합니다. Google은 Android 로그인 인증도 맡습니다. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보 처리방침</a>)</li>
+    <li><strong>Apple</strong>은 iOS 기기에서 일반 녹음의 음성 인식과 Apple 로그인 인증을 맡습니다. 일반 녹음은 먼저 Apple 서버에 음성(길면 앞부분)과 이름을 보냅니다. 기다리는 시간 안에 끝나지 않거나 결과를 쓸 수 없으면 Google로 전체 녹음을 보냅니다. (<a href="https://www.apple.com/kr/legal/privacy/kr/" target="_blank" rel="noopener">Apple 개인정보 처리방침</a>)</li>
+    <li><strong>Supabase</strong>는 받아쓰기·AI 요청 중계, 인증, 가족 공유 데이터 동기화와 사진 저장을 맡습니다. 앱은 요청을 중계하는 함수를 서울에서 실행해 달라고 요청합니다. 백업·동기화 자료의 저장 위치는 싱가포르입니다. (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase 개인정보 처리방침</a>)</li>
   </ul>
   <p>
-    본 앱의 처리 서버(프록시)는 음성 인식·AI 요청을 중계하며 전송 데이터를 별도로 저장하지 않습니다.
+    Supabase의 처리 함수는 전달한 요청 내용과 음성 원본을 따로 저장하지 않습니다. 1.1.4 이하에서 사용하는 업체와 전송 경로는 <a href="privacy-policy.html#legacy-transfer">개인정보 처리방침 제9조 구버전 안내</a>에서 확인할 수 있습니다.
     다만 클라우드 백업을 켜면 첨부 사진이 Supabase Storage에 저장되고, 여기에 더해 로그인·가족 공유까지 이용하는 경우 기록도 Supabase 데이터베이스에 저장되며, 각 제3자 처리자의 데이터 보관·취급 방식은 해당 사업자의 정책에 따릅니다.
   </p>
   
   <p>
-    위 처리자는 모두 <strong>대한민국 밖에 위치한 서버</strong>에서 데이터를 처리하거나 보관합니다(<strong>국외 이전</strong>).
+    이 과정에서 개인정보가 대한민국 밖에서 처리되거나 보관될 수 있습니다(<strong>국외 이전</strong>).
     이전받는 자, 이전 국가, 이전되는 항목, 이용 목적, 보유·이용 기간 등 자세한 내용과 그에 관한 동의는
     <a href="privacy-policy.html">개인정보 처리방침</a> 제9조에서 확인할 수 있습니다.
     처리 과정에는 아동 등 관찰 대상의 건강·행동·발달 등 민감한 정보가 포함될 수 있으므로,
@@ -215,7 +213,10 @@
 
   <h2>부칙</h2>
   <ul>
-    <li>본 약관은 2026년 8월 30일부터 시행합니다.</li>
+    <li>최초 시행일은 2026년 8월 30일입니다.</li>
+    <li>2026년 12월 13일 개정 · 시행일 2026년 12월 21일<br>
+      제8조에 바다 1.2의 일반 녹음과 상담 받아쓰기, 이름 전송, 화자 구분, 요청 중계와 저장 방식 및 구버전 안내를 반영했습니다.<br>
+      시행일까지 거부 의사를 표시하지 않고 이후에도 바다를 계속 이용하면 개정 약관에 동의한 것으로 봅니다. 동의하지 않으면 이용을 중단하고 계정·데이터를 삭제할 수 있습니다(제3조).</li>
   </ul>
 
 </body>
